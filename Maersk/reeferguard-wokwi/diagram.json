@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Iker Gabriel Barturen Panez - Maersk ReeferGuard Edge Node",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 80, "left": 160, "attrs": { "macAddress": "26:29:7A:4C:81:5E" } },
+    { "type": "wokwi-pushbutton-6mm", "id": "startInspectionButton", "top": -120, "left": -100, "attrs": { "color": "green", "label": "START INSPECTION", "key": "S", "bounce": "0" } },
+    { "type": "wokwi-pushbutton-6mm", "id": "endInspectionButton", "top": -40, "left": -100, "attrs": { "color": "red", "label": "END INSPECTION", "key": "E", "bounce": "0" } },
+    { "type": "wokwi-dht22", "id": "cargoClimateSensor", "top": -155, "left": 20, "attrs": { "temperature": "8", "humidity": "60" } },
+    { "type": "wokwi-hc-sr04", "id": "doorSensor", "top": 140, "left": -100, "attrs": { "distance": "15" } },
+    { "type": "wokwi-hc-sr04", "id": "ventSensor", "top": 230, "left": -100, "attrs": { "distance": "15" } },
+    { "type": "wokwi-relay-module", "id": "backupRelay", "top": 220, "left": 190, "attrs": { "transistor": "pnp" } },
+    { "type": "wokwi-lcd1602", "id": "statusDisplay", "top": -145, "left": 90, "attrs": { "pins": "i2c", "i2cAddress": "0x27" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "startInspectionButton:1.l", "esp:25", "green", [] ],
+    [ "startInspectionButton:2.l", "esp:GND.1", "black", [] ],
+    [ "endInspectionButton:1.l", "esp:26", "green", [] ],
+    [ "endInspectionButton:2.l", "esp:GND.1", "black", [] ],
+    [ "cargoClimateSensor:VCC", "esp:3V3", "red", [] ],
+    [ "cargoClimateSensor:GND", "esp:GND.1", "black", [] ],
+    [ "cargoClimateSensor:SDA", "esp:15", "green", [] ],
+    [ "doorSensor:VCC", "esp:5V", "red", [] ],
+    [ "doorSensor:GND", "esp:GND.2", "black", [] ],
+    [ "doorSensor:TRIG", "esp:5", "orange", [] ],
+    [ "doorSensor:ECHO", "esp:18", "blue", [] ],
+    [ "ventSensor:VCC", "esp:5V", "red", [] ],
+    [ "ventSensor:GND", "esp:GND.2", "black", [] ],
+    [ "ventSensor:TRIG", "esp:19", "orange", [] ],
+    [ "ventSensor:ECHO", "esp:23", "blue", [] ],
+    [ "backupRelay:VCC", "esp:5V", "red", [] ],
+    [ "backupRelay:GND", "esp:GND.3", "black", [] ],
+    [ "backupRelay:IN", "esp:4", "purple", [] ],
+    [ "statusDisplay:VCC", "esp:5V", "red", [] ],
+    [ "statusDisplay:GND", "esp:GND.3", "black", [] ],
+    [ "statusDisplay:SDA", "esp:21", "green", [] ],
+    [ "statusDisplay:SCL", "esp:22", "blue", [] ]
+  ],
+  "dependencies": {}
+}
