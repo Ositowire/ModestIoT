@@ -4,13 +4,13 @@
 
 ## Entrega Wokwi
 
-El proyecto está en `reeferguard-wokwi/` y en `eb8735u202312629.zip`. El ZIP contiene `sketch.ino`, `diagram.json`, `libraries.txt` y las tres clases de cabecera `.h`: `ReeferConfig.h`, `ReeferStatus.h` y `ReeferGuardDevice.h`. **No hay archivos `.cpp`**. Esta guía es material de estudio y no va dentro del ZIP. La pregunta 1 y la presentación las realiza el estudiante.
+El proyecto está en `reeferguard-wokwi/` y en `eb8735u202312629.zip`. Tanto la carpeta del proyecto como el ZIP contienen **exactamente tres archivos**: `sketch.ino`, `diagram.json` y `libraries.txt`. Todas las clases de la aplicación están dentro de `sketch.ino`; no hay archivos `.h` ni `.cpp`. Esta guía es material de estudio y no va dentro del ZIP. La pregunta 1 y la presentación las realiza el estudiante.
 
 ## Cómo abrir y probar en Wokwi
 
 1. Crea un proyecto **ESP32 → Arduino** en [Wokwi](https://wokwi.com/projects/new/esp32). No elijas Arduino Uno ni MicroPython.
 2. Sustituye el contenido de `sketch.ino` y `diagram.json` con los archivos de `reeferguard-wokwi/`.
-3. En la flecha junto a las pestañas, elige **New file...** y crea `libraries.txt`, `ReeferConfig.h`, `ReeferStatus.h` y `ReeferGuardDevice.h`, copiando el contenido de cada archivo. `libraries.txt` debe incluir `MQTT` y `Modest-IoT-Nano-Framework`.
+3. En la flecha junto a las pestañas, elige **New file...**, crea únicamente `libraries.txt` y pega su contenido. Debe incluir `MQTT` y `Modest-IoT-Nano-Framework`.
 4. Pulsa **Start the simulation**. La primera compilación puede tardar por la cola pública. Abre el monitor serial a **115200 baudios**.
 5. Inicia sesión en Wokwi, guarda el proyecto y comparte su URL pública si necesitas presentarlo.
 
@@ -69,7 +69,7 @@ El texto de `createdAt` debe ser una fecha UTC ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`)
 
 `Button/DhtSensor/UltrasonicSensor → Event → ReeferGuardDevice.on() → Command/handle() → RelayActuator y CharacterLcdDisplay`. El `SamplingScheduler` genera las lecturas de acuerdo con el modo. Una consulta (`GetReeferStatusQuery`) construye una instantánea inmutable; `ReeferTelemetryPackage` serializa los siete campos; la tarea de red del framework publica por `MqttGatewayClient`. `loop()` sólo cede tiempo a FreeRTOS.
 
-Las clases auxiliares y de dominio están en archivos `.h`; `sketch.ino` crea el `Device` en `setup()` y deja `loop()` inhibido. Se reutilizan los sensores y actuadores existentes del framework; no se crean descendientes vacíos. El código usa nombres y comentarios Doxygen en inglés, constantes para pines y umbrales, y registra empresa, autor y modos al iniciar.
+Las clases auxiliares y de dominio están dentro de `sketch.ino`; `setup()` crea el `Device` y `loop()` queda inhibido. Se reutilizan los sensores y actuadores existentes del framework; no se crean descendientes vacíos. El código usa nombres y comentarios Doxygen en inglés, constantes para pines y umbrales, y registra empresa, autor y modos al iniciar.
 
 ## Alcance de MQTT
 
@@ -77,7 +77,7 @@ Se usa `Wokwi-GUEST`, `broker.hivemq.com:1883` y el tema `maersk/reeferguard/u20
 
 ## Lista de revisión antes de entregar
 
-- [ ] El ZIP abre y tiene seis archivos en su raíz: `.ino`, `.json`, `.txt` y tres `.h`; ningún `.cpp`.
+- [ ] El ZIP abre y tiene sólo `sketch.ino`, `diagram.json` y `libraries.txt` en su raíz.
 - [ ] `libraries.txt` contiene exactamente las dos bibliotecas y las dos líneas de comentario indicadas.
 - [ ] El proyecto compila y la consola muestra Maersk, autor, código, MAC y modos.
 - [ ] Se prueban ambos botones, los dos ultrasonidos, DHT22, prioridad de estados, LCD y relé.
